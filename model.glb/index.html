@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D 物件互動展示</title>
+
+  <!-- 引入 Google <model-viewer> 官方元件 -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #f2f4f8; /* 簡潔的淺灰色背景 */
+      color: #2d3748;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    header {
+      text-align: center;
+      margin: 16px 0 20px 0;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    p {
+      font-size: 0.9rem;
+      color: #718096;
+    }
+
+    /* 針對手機螢幕最佳化的 3D 卡片容器 */
+    .viewer-card {
+      width: 100%;
+      max-width: 500px;
+      height: 70vh; /* 佔據手機螢幕約 70% 高度，比例最適中 */
+      background-color: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      display: flex;
+    }
+
+    model-viewer {
+      width: 100%;
+      height: 100%;
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>3D 物件互動展示</h1>
+    <p>單指拖曳旋轉 ‧ 雙指捏合縮放</p>
+  </header>
+
+  <main class="viewer-card">
+    <!-- 
+      核心屬性說明：
+      - src="model.glb"：指定 3D 檔案路徑（請確認檔名與你的 .glb 檔案一致）
+      - camera-controls：啟用滑鼠拖曳/觸控滑動旋轉、滾輪/雙指縮放
+      - touch-action="pan-y"：防止手機觸控手勢干擾網頁上下捲動
+      - auto-rotate：未觸控時自動平滑緩慢旋轉
+      - shadow-intensity="1"：自動計算真實光影地面陰影
+    -->
+    <model-viewer
+      src="model.glb"
+      alt="3D 互動模型"
+      camera-controls
+      touch-action="pan-y"
+      auto-rotate
+      rotation-per-second="25deg"
+      shadow-intensity="1">
+    </model-viewer>
+  </main>
+
+</body>
+</html>
+</html>
